@@ -116,6 +116,70 @@ hydrasynth-controller/
 - **Bank Select (CC 0)** for bank navigation
 - **SysEx support** for future patch name retrieval
 
+#### Implemented CC Parameters
+
+**Macro Controllers (Tab 1)**
+| CC # | Parameter | Range |
+|------|-----------|-------|
+| 16 | Macro 1 | 0-127 |
+| 17 | Macro 2 | 0-127 |
+| 18 | Macro 3 | 0-127 |
+| 19 | Macro 4 | 0-127 |
+| 20 | Macro 5 | 0-127 |
+| 21 | Macro 6 | 0-127 |
+| 22 | Macro 7 | 0-127 |
+| 23 | Macro 8 | 0-127 |
+
+**Mixer & Oscillators (Tab 5)**
+| CC # | Parameter | Range |
+|------|-----------|-------|
+| 8 | Noise Pan | 0-127 |
+| 43 | RM12 Depth | 0-127 |
+| 44 | OSC1 Vol | 0-127 |
+| 45 | OSC1 Pan | 0-127 |
+| 46 | OSC2 Pan | 0-127 |
+| 47 | OSC2 Vol | 0-127 |
+| 48 | OSC3 Vol | 0-127 |
+| 49 | OSC3 Pan | 0-127 |
+
+**Filters (Tab 2)**
+| CC # | Parameter | Range |
+|------|-----------|-------|
+| 50 | Filter 1 Drive | 0-127 |
+| 51 | Filter 1 Keytrack | 0-127 |
+| 52 | Filter 1 LFO1 Amount | 0-127 |
+| 53 | Filter 1 Velocity Envelope | 0-127 |
+| 54 | Filter 1 ENV1 Amount | 0-127 |
+| 55 | Filter 2 Cutoff | 0-127 |
+| 56 | Filter 2 Resonance | 0-127 |
+| 57 | Filter 2 Type | 0-127 |
+
+**LFOs (Tab 4)**
+| CC # | Parameter | Range |
+|------|-----------|-------|
+| 70 | LFO1 Gain | 0-127 |
+| 72 | LFO1 Rate | 0-127 |
+| 73 | LFO2 Rate | 0-127 |
+| 74 | LFO2 Cutoff | 0-127 |
+| 75 | LFO3 Gain | 0-127 |
+| 76 | LFO3 Rate | 0-127 |
+| 77 | LFO4 Gain | 0-127 |
+| 78 | LFO4 Rate | 0-127 |
+
+**Envelopes (Tab 3)**
+| CC # | Parameter | Range |
+|------|-----------|-------|
+| 81 | ENV1 Attack | 0-127 |
+| 82 | ENV1 Decay | 0-127 |
+| 83 | ENV1 Sustain | 0-127 |
+| 84 | ENV1 Release | 0-127 |
+| 85 | ENV2 Attack | 0-127 |
+| 86 | ENV2 Decay | 0-127 |
+| 87 | ENV2 Sustain | 0-127 |
+| 88 | ENV2 Release | 0-127 |
+
+**Total: 40 CC parameters** across 5 tabs + CC Monitor for real-time viewing of all MIDI activity.
+
 ### Making Changes
 ```bash
 # Make your changes
