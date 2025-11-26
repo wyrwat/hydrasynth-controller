@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HYDRASYNTH CONTROLLER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HYDRASYNTH CONTROLLER</h1>
+            <div class="header-right">
+                <div class="patch-display">
+                    <div class="patch-name" id="patchName">NO PATCH LOADED</div>
+                    <div class="patch-numbers">
+                        <div class="patch-number-group">
+                            <label class="patch-label">BANK</label>
+                            <div class="patch-value editable" id="bankNumber">0</div>
+                        </div>
+                        <div class="patch-separator">•</div>
+                        <div class="patch-number-group">
+                            <label class="patch-label">PROGRAM</label>
+                            <div class="patch-value editable" id="programNumber">0</div>
+                        </div>
+                    </div>
+                    <div class="patch-controls">
+                        <button class="patch-btn" id="prevBankBtn" title="Previous Bank">◄◄</button>
+                        <button class="patch-btn" id="prevPatchBtn" title="Previous Patch">◄</button>
+                        <button class="patch-btn" id="nextPatchBtn" title="Next Patch">►</button>
+                        <button class="patch-btn" id="nextBankBtn" title="Next Bank">►►</button>
+                    </div>
+                </div>
+                <div class="connection-status">
+                    <span id="status" class="status disconnected">Disconnected</span>
+                    <button id="connectBtn" class="connect-btn">Connect MIDI</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="macros">Macros</button>
+            <button class="tab-btn" data-tab="filters">Filters</button>
+            <button class="tab-btn" data-tab="envelopes">Envelopes</button>
+            <button class="tab-btn" data-tab="lfos">LFOs</button>
+            <button class="tab-btn" data-tab="mixer">Mixer</button>
+            <button class="tab-btn" data-tab="ccmonitor">CC Monitor</button>
+            <button class="tab-btn mobile-only" data-tab="settings">Settings</button>
+            <button class="tab-btn tab-btn-coffee" data-tab="coffee">☕ Support</button>
+        </div>
+
+        <!-- Macro Controllers Tab -->
+        <div id="macros" class="tab-content active">
+            <h2>Macro Controllers</h2>
+            <p class="info-text">Tip: Assign parameter to macro on Hydrasynth - app detects automatically. Click value to edit. Right-click to clear.</p>
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label>Macro 1</label>
+                    <input type="range" id="macro1" class="slider" min="0" max="127" value="0" data-cc="16">
+                    <span class="value-display" id="macro1-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>Macro 2</label>
+                    <input type="range" id="macro2" class="slider" min="0" max="127" value="0" data-cc="17">
+                    <span class="value-display" id="macro2-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>Macro 3</label>
+                    <input type="range" id="macro3" class="slider" min="0" max="127" value="0" data-cc="18">
+                    <span class="value-display" id="macro3-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>Macro 4</label>
+                    <input type="range" id="macro4" class="slider" min="0" max="127" value="0" data-cc="19">
+                    <span class="value-display" id="macro4-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>Macro 5</label>
+                    <input type="range" id="macro5" class="slider" min="0" max="127" value="0" data-cc="20">
+                    <span class="value-display" id="macro5-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>Macro 6</label>
+                    <input type="range" id="macro6" class="slider" min="0" max="127" value="0" data-cc="21">
+                    <span class="value-display" id="macro6-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>Macro 7</label>
+                    <input type="range" id="macro7" class="slider" min="0" max="127" value="0" data-cc="22">
+                    <span class="value-display" id="macro7-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>Macro 8</label>
+                    <input type="range" id="macro8" class="slider" min="0" max="127" value="0" data-cc="23">
+                    <span class="value-display" id="macro8-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters Tab -->
+        <div id="filters" class="tab-content">
+            <h2>Filters</h2>
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label>Filter 1 Drive</label>
+                    <input type="range" id="f1drive" class="slider" min="0" max="127" value="0" data-cc="50">
+                    <span class="value-display" id="f1drive-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>Filter 1 Keytrack</label>
+                    <input type="range" id="f1keytrack" class="slider" min="0" max="127" value="0" data-cc="51">
+                    <span class="value-display" id="f1keytrack-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>Filter 1 LFO1amt</label>
+                    <input type="range" id="f1lfo1" class="slider" min="0" max="127" value="0" data-cc="52">
+                    <span class="value-display" id="f1lfo1-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>Filter 1 Vel Env</label>
+                    <input type="range" id="f1velenv" class="slider" min="0" max="127" value="0" data-cc="53">
+                    <span class="value-display" id="f1velenv-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>Filter 1 ENV1amt</label>
+                    <input type="range" id="f1env1" class="slider" min="0" max="127" value="0" data-cc="54">
+                    <span class="value-display" id="f1env1-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>Flt2 Cutoff</label>
+                    <input type="range" id="f2cutoff" class="slider" min="0" max="127" value="0" data-cc="55">
+                    <span class="value-display" id="f2cutoff-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>Flt2 Res</label>
+                    <input type="range" id="f2res" class="slider" min="0" max="127" value="0" data-cc="56">
+                    <span class="value-display" id="f2res-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>Flt2 Type</label>
+                    <input type="range" id="f2type" class="slider" min="0" max="127" value="0" data-cc="57">
+                    <span class="value-display" id="f2type-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Envelopes Tab -->
+        <div id="envelopes" class="tab-content">
+            <h2>Envelopes</h2>
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label>ENV1 Attack</label>
+                    <input type="range" id="env1attack" class="slider" min="0" max="127" value="0" data-cc="81">
+                    <span class="value-display" id="env1attack-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>ENV1 Decay</label>
+                    <input type="range" id="env1decay" class="slider" min="0" max="127" value="0" data-cc="82">
+                    <span class="value-display" id="env1decay-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>ENV1 Sustain</label>
+                    <input type="range" id="env1sustain" class="slider" min="0" max="127" value="0" data-cc="83">
+                    <span class="value-display" id="env1sustain-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>ENV1 Release</label>
+                    <input type="range" id="env1release" class="slider" min="0" max="127" value="0" data-cc="84">
+                    <span class="value-display" id="env1release-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>ENV2 Attack</label>
+                    <input type="range" id="env2attack" class="slider" min="0" max="127" value="0" data-cc="85">
+                    <span class="value-display" id="env2attack-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>ENV2 Decay</label>
+                    <input type="range" id="env2decay" class="slider" min="0" max="127" value="0" data-cc="86">
+                    <span class="value-display" id="env2decay-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>ENV2 Sustain</label>
+                    <input type="range" id="env2sustain" class="slider" min="0" max="127" value="0" data-cc="87">
+                    <span class="value-display" id="env2sustain-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>ENV2 Release</label>
+                    <input type="range" id="env2release" class="slider" min="0" max="127" value="0" data-cc="88">
+                    <span class="value-display" id="env2release-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- LFOs Tab -->
+        <div id="lfos" class="tab-content">
+            <h2>LFOs</h2>
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label>LFO1 Gain</label>
+                    <input type="range" id="lfo1gain" class="slider" min="0" max="127" value="0" data-cc="70">
+                    <span class="value-display" id="lfo1gain-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>LFO1 Rate</label>
+                    <input type="range" id="lfo1rate" class="slider" min="0" max="127" value="0" data-cc="72">
+                    <span class="value-display" id="lfo1rate-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>LFO2 Rate</label>
+                    <input type="range" id="lfo2rate" class="slider" min="0" max="127" value="0" data-cc="73">
+                    <span class="value-display" id="lfo2rate-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>LFO2 Cutoff</label>
+                    <input type="range" id="lfo2cutoff" class="slider" min="0" max="127" value="0" data-cc="74">
+                    <span class="value-display" id="lfo2cutoff-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>LFO3 Gain</label>
+                    <input type="range" id="lfo3gain" class="slider" min="0" max="127" value="0" data-cc="75">
+                    <span class="value-display" id="lfo3gain-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>LFO3 Rate</label>
+                    <input type="range" id="lfo3rate" class="slider" min="0" max="127" value="0" data-cc="76">
+                    <span class="value-display" id="lfo3rate-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>LFO4 Gain</label>
+                    <input type="range" id="lfo4gain" class="slider" min="0" max="127" value="0" data-cc="77">
+                    <span class="value-display" id="lfo4gain-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>LFO4 Rate</label>
+                    <input type="range" id="lfo4rate" class="slider" min="0" max="127" value="0" data-cc="78">
+                    <span class="value-display" id="lfo4rate-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mixer Tab -->
+        <div id="mixer" class="tab-content">
+            <h2>Mixer & Oscillators</h2>
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label>RM12 Depth</label>
+                    <input type="range" id="rm12depth" class="slider" min="0" max="127" value="0" data-cc="43">
+                    <span class="value-display" id="rm12depth-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>OSC1 Vol</label>
+                    <input type="range" id="osc1vol" class="slider" min="0" max="127" value="0" data-cc="44">
+                    <span class="value-display" id="osc1vol-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>OSC1 Pan</label>
+                    <input type="range" id="osc1pan" class="slider" min="0" max="127" value="0" data-cc="45">
+                    <span class="value-display" id="osc1pan-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>OSC2 Pan</label>
+                    <input type="range" id="osc2pan" class="slider" min="0" max="127" value="0" data-cc="46">
+                    <span class="value-display" id="osc2pan-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>OSC2 Vol</label>
+                    <input type="range" id="osc2vol" class="slider" min="0" max="127" value="0" data-cc="47">
+                    <span class="value-display" id="osc2vol-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>OSC3 Vol</label>
+                    <input type="range" id="osc3vol" class="slider" min="0" max="127" value="0" data-cc="48">
+                    <span class="value-display" id="osc3vol-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>OSC3 Pan</label>
+                    <input type="range" id="osc3pan" class="slider" min="0" max="127" value="0" data-cc="49">
+                    <span class="value-display" id="osc3pan-value">0</span>
+                </div>
+                <div class="control-group">
+                    <label>Noise Pan</label>
+                    <input type="range" id="noisepan" class="slider" min="0" max="127" value="0" data-cc="08">
+                    <span class="value-display" id="noisepan-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CC Monitor Tab -->
+        <div id="ccmonitor" class="tab-content">
+            <h2>CC Monitor</h2>
+            <p class="info-text">Real-time monitoring of all active CC messages. Change parameters on Hydrasynth to see values here.</p>
+            <div class="cc-monitor-container">
+                <div class="cc-monitor-header">
+                    <span>CC #</span>
+                    <span>Parameter Name</span>
+                    <span>Value</span>
+                    <span>Last Updated</span>
+                </div>
+                <div id="ccMonitorList" class="cc-monitor-list">
+                    <div class="cc-monitor-empty">No CC activity yet. Start playing!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buy Me Coffee Tab -->
+        <div id="coffee" class="tab-content">
+            <h2>Support This Project</h2>
+            <div class="coffee-container">
+                <div class="coffee-content">
+                    <div class="coffee-icon">☕</div>
+                    <h3 class="coffee-title">Enjoying this controller?</h3>
+                    <p class="coffee-text">
+                        This Hydrasynth MIDI Controller is a free, open-source project built with love for the music production community.
+                    </p>
+                    <p class="coffee-text">
+                        If you find it useful and want to support its development, consider buying me a coffee!
+                    </p>
+                    
+                    <div class="coffee-links">
+                        <a href="https://www.buymeacoffee.com/yourname" target="_blank" class="coffee-btn coffee-btn-primary">
+                            ☕ Buy Me a Coffee
+                        </a>
+                        <a href="https://ko-fi.com/yourname" target="_blank" class="coffee-btn coffee-btn-secondary">
+                            💝 Support on Ko-fi
+                        </a>
+                        <a href="https://github.com/yourname/hydrasynth-controller" target="_blank" class="coffee-btn coffee-btn-secondary">
+                            ⭐ Star on GitHub
+                        </a>
+                    </div>
+                    
+                    <div class="coffee-features">
+                        <h4>What's included:</h4>
+                        <ul>
+                            <li>Real-time MIDI control via Web MIDI API</li>
+                            <li>Automatic macro assignment detection</li>
+                            <li>Multi-device responsive design</li>
+                            <li>CC monitoring & logging</li>
+                            <li>Patch/Bank navigation</li>
+                            <li>No installation required - runs in browser</li>
+                        </ul>
+                    </div>
+                    
+                    <p class="coffee-footer">
+                        Your support helps keep this project alive and enables new features!<br>
+                        Thank you! 🎹✨
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Tab (Mobile Only) -->
+        <div id="settings" class="tab-content">
+            <h2>Settings</h2>
+            <div class="settings-container">
+                <div class="settings-grid">
+                    <div class="settings-left">
+                        <div class="settings-section">
+                            <h3 class="settings-title">Connection</h3>
+                            <div class="settings-item">
+                                <label>Status</label>
+                                <span id="statusMobile" class="status disconnected">Disconnected</span>
+                            </div>
+                            <div class="settings-item">
+                                <button id="connectBtnMobile" class="settings-btn">Connect MIDI</button>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-section">
+                            <h3 class="settings-title">Patch Selection</h3>
+                            <div class="settings-item">
+                                <label>Current Patch</label>
+                                <div class="patch-name-mobile" id="patchNameMobile">No Patch Loaded</div>
+                            </div>
+                            <div class="settings-item">
+                                <label>Bank / Program</label>
+                                <div class="patch-info-mobile" id="patchInfoMobile">
+                                    Bank <span class="editable" id="bankNumberMobile">0</span> • Program <span class="editable" id="programNumberMobile">0</span>
+                                </div>
+                            </div>
+                            <div class="settings-item">
+                                <div class="patch-controls-mobile">
+                                    <button class="settings-btn" id="prevBankBtnMobile">◄◄ Bank</button>
+                                    <button class="settings-btn" id="prevPatchBtnMobile">◄ Patch</button>
+                                    <button class="settings-btn" id="nextPatchBtnMobile">Patch ►</button>
+                                    <button class="settings-btn" id="nextBankBtnMobile">Bank ►►</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-right">
+                        <div class="settings-section settings-midi-log">
+                            <h3 class="settings-title">MIDI Activity</h3>
+                            <div id="midiLogMobile" class="log-content-mobile"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="midi-log">
+                <h3>MIDI LOG</h3>
+                <div id="midiLog" class="log-content"></div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
