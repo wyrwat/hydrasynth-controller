@@ -1,253 +1,178 @@
-# 🎹 Hydrasynth Desktop Controller
+# 🎹 Hydrasynth MIDI Controller
 
-Web-based MIDI controller dla ASM Hydrasynth Desktop. Aplikacja pozwala na kontrolę parametrów syntezatora przez tablet lub telefon używając Web MIDI API.
+A modern, browser-based MIDI controller for the ASM Hydrasynth synthesizer. Control your Hydrasynth directly from your browser using the Web MIDI API - no installation required!
 
-![Hydrasynth Controller](https://img.shields.io/badge/MIDI-Controller-blue)
-![Platform](https://img.shields.io/badge/Platform-Web-green)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+**Live Demo:** [https://wyrwat.github.io/hydrasynth-controller/](https://wyrwat.github.io/hydrasynth-controller/)
 
-## ✨ Funkcje
+![Hydrasynth Controller](https://img.shields.io/badge/MIDI-Web%20MIDI%20API-blue)
+![Platform](https://img.shields.io/badge/platform-Web-green)
+![License](https://img.shields.io/badge/license-MIT-orange)
 
-- **8 Macro Controllers** - pełna kontrola nad makrami (CC 16-23)
-- **Filtry** - kontrola Drive, Keytrack, LFO, Envelopes dla obu filtrów
-- **Envelopes** - ENV1 i ENV2 (Attack, Decay, Sustain, Release)
-- **LFOs** - kontrola LFO1-4 (Gain, Rate, Cutoff)
-- **Mixer** - kontrola poziomów i panoramy oscylatorów
-- **Dwukierunkowa komunikacja MIDI** - odbieranie i wysyłanie CC
-- **Real-time MIDI log** - podgląd aktywności MIDI
-- **Responsywny design** - działa na telefonach, tabletach i komputerach
+## ✨ Features
 
-## 🚀 Jak używać
+- **Real-time MIDI Control** - Direct communication with Hydrasynth via Web MIDI API
+- **Automatic Macro Detection** - Automatically detects and displays macro assignments
+- **Responsive Design** - Works on desktop, tablet, and mobile (Android)
+- **Multi-tab Interface** - Organized controls for Macros, Filters, Envelopes, LFOs, and Mixer
+- **CC Monitor** - Real-time visualization of all MIDI CC messages
+- **Patch Management** - Navigate through banks and programs with ease
+- **Zero Installation** - Runs directly in your browser
+- **Offline Capable** - Works without internet after first load
+- **Dark Theme** - Elektron-inspired minimalist black & white UI
 
-### Wymagania
+## 🚀 Quick Start
 
-1. **Przeglądarka z Web MIDI API:**
-   - ✅ Google Chrome / Chromium
-   - ✅ Microsoft Edge
-   - ✅ Opera
-   - ❌ Safari (brak wsparcia)
-   - ❌ Firefox (brak wsparcia)
+### Option 1: Use Online (Recommended)
+Just open the live demo link - no setup required!
 
-2. **Połączenie:**
-   - Kabel USB pomiędzy Hydrasynth Desktop a komputerem/tabletem
-   - Dla urządzeń mobilnych: adapter USB-C lub Lightning na USB-A
+**[https://wyrwat.github.io/hydrasynth-controller/](https://wyrwat.github.io/hydrasynth-controller/)**
 
-### Instrukcja krok po kroku
+### Option 2: Run Locally
 
-#### Opcja 1: Użyj bezpośrednio z plików
-
-1. **Pobierz wszystkie pliki projektu:**
-   - `index.html`
-   - `app.js`
-   - `style.css`
-
-2. **Otwórz `index.html` w przeglądarce Chrome/Edge**
-
-3. **Podłącz Hydrasynth:**
-   - Podłącz Hydrasynth Desktop przez USB do komputera/tabletu
-   - Upewnij się że Hydrasynth jest włączony
-
-4. **Naciśnij "Connect MIDI":**
-   - Aplikacja automatycznie znajdzie Hydrasynth
-   - Status zmieni się na "Connected" (zielony)
-
-5. **Gotowe!** Możesz teraz:
-   - Poruszać suwakami aby wysłać MIDI CC do Hydrasynth
-   - Obracać knobsami na Hydrasynth - wartości zaktualizują się w aplikacji
-
-#### Opcja 2: Uruchom lokalny serwer (zalecane dla development)
-
+#### Method A: Using Python (if installed)
 ```bash
-# Z katalogu projektu uruchom prosty serwer HTTP
-
-# Python 3:
+cd hydrasynth-controller
 python3 -m http.server 8000
+# Open http://localhost:8000
+```
 
-# Python 2:
-python -m SimpleHTTPServer 8000
-
-# Node.js (jeśli masz zainstalowany http-server):
+#### Method B: Using Node.js (if installed)
+```bash
+cd hydrasynth-controller
 npx http-server -p 8000
-
-# Następnie otwórz w przeglądarce:
-# http://localhost:8000
+# Open http://localhost:8000
 ```
 
-#### Opcja 3: iPad/Tablet Android
-
-1. **Skopiuj pliki na serwer** lub użyj GitHub Pages
-2. **Otwórz URL w Chrome na tablecie**
-3. **Podłącz Hydrasynth przez adapter USB**
-4. **Kliknij "Connect MIDI"**
-
-## 📱 Zakładki
-
-### 1. Macro Controllers
-Kontrola nad 8 makrami Hydrasynth (CC 16-23):
-- Macro 1-8
-- Wartości 0-127
-
-### 2. Filters
-Parametry filtrów:
-- Filter 1: Drive, Keytrack, LFO1amt, Vel Env, ENV1amt
-- Filter 2: Cutoff, Resonance, Type, Keytrack, LFO2amt
-
-### 3. Envelopes
-Kontrola obwiedni:
-- ENV1: Attack, Decay, Sustain, Release (CC 81-84)
-- ENV2: Attack, Decay, Sustain, Release (CC 85-88)
-
-### 4. LFOs
-Oscylatory niskoczęstotliwościowe:
-- LFO1-4: Gain i Rate
-- LFO2: Cutoff control
-
-### 5. Mixer
-Mikser i oscylatory:
-- OSC1-3: Volume i Pan
-- Ring Modulation Depth
-- Noise Pan
-
-## 🎛️ MIDI Implementation
-
-Aplikacja używa standardowych MIDI Control Change messages (CC):
-
-```
-Status: 0xB0 + channel (domyślnie channel 1 = 0xB0)
-Data1: CC Number (0-127)
-Data2: Value (0-127)
+#### Method C: Using PHP (if installed)
+```bash
+cd hydrasynth-controller
+php -S localhost:8000
+# Open http://localhost:8000
 ```
 
-Przykład - wysłanie Macro 1 z wartością 64:
-```
-[0xB0, 16, 64]
-```
+#### Method D: Using VS Code
+1. Install "Live Server" extension
+2. Right-click `index.html`
+3. Select "Open with Live Server"
 
-### Mapowanie CC (wybrane):
+#### Method E: Direct File Access (Limited)
+Simply open `index.html` in Chrome - though some features may not work due to CORS restrictions.
 
-| CC# | Parameter | Module |
-|-----|-----------|--------|
-| 16 | Macro 1 | Macros |
-| 17 | Macro 2 | Macros |
-| 18 | Macro 3 | Macros |
-| 19 | Macro 4 | Macros |
-| 20 | Macro 5 | Macros |
-| 21 | Macro 6 | Macros |
-| 22 | Macro 7 | Macros |
-| 23 | Macro 8 | Macros |
-| 50 | Filter Drive | Filter 1 |
-| 55 | Flt2 Cutoff | Filter 2 |
-| 81 | ENV1 Attack | ENV 1 |
-| 82 | ENV1 Decay | ENV 1 |
-| 83 | ENV1 Sustain | ENV 1 |
-| 84 | ENV1 Release | ENV 1 |
+## 🔌 Supported Platforms
 
-Pełna lista CC znajduje się w dokumentacji Hydrasynth Desktop.
+### ✅ Fully Supported
+- **Windows** - Chrome, Edge, Opera
+- **macOS** - Chrome, Edge, Opera
+- **Linux** - Chrome, Opera
+- **Android** (6.0+) - Chrome (requires USB OTG adapter)
 
-## 🔧 Struktura projektu
+### ⚠️ Not Supported
+- **iOS/iPadOS** - Safari doesn't support Web MIDI API
+- **Firefox** - Requires manual flag configuration
 
+## 🎛️ Usage
+
+### Connection
+1. Connect your Hydrasynth to your computer via USB
+2. Open the controller in Chrome/Edge/Opera
+3. Click "Connect MIDI" button
+4. Grant MIDI permissions when prompted
+5. The controller will automatically detect your Hydrasynth
+
+### Controlling Parameters
+- **Desktop**: Use sliders or click values to edit
+- **Mobile**: Tap values to edit directly (sliders hidden for better UX)
+- **Macro Detection**: Assign parameters to macros on Hydrasynth, and the controller will automatically detect and display them
+
+### Patch Navigation
+- Use arrow buttons to navigate patches and banks
+- Click bank/program numbers to enter values directly
+- Changes are reflected in real-time
+
+### Tabs
+- **Macros** - 8 macro controllers with auto-detection
+- **Filters** - Filter parameters and modulation
+- **Envelopes** - ENV1 and ENV2 ADSR controls
+- **LFOs** - LFO rate and amount controls
+- **Mixer** - Oscillator volumes and panning
+- **CC Monitor** - Real-time CC message viewer
+- **Settings** (Mobile only) - Connection and patch management
+- **Support** - Buy me a coffee ☕
+
+## 🛠️ Development
+
+### Project Structure
 ```
 hydrasynth-controller/
-│
-├── index.html          # Struktura UI, zakładki, kontrolki
-├── app.js              # Web MIDI API, logika kontrolera
-├── style.css           # Style, responsywny design
-└── README.md           # Ta dokumentacja
+├── index.html          # Main HTML structure
+├── style.css           # Minimalist Elektron-inspired styling
+├── app.js              # MIDI logic and UI interactions
+└── README.md           # Documentation
 ```
 
-## 🎨 Customizacja
+### MIDI Implementation
+- **Control Change (CC)** messages for parameter control
+- **Program Change** for patch selection
+- **Bank Select (CC 0)** for bank navigation
+- **SysEx support** for future patch name retrieval
 
-### Zmiana kanału MIDI
+### Making Changes
+```bash
+# Make your changes
+git add .
+git commit -m "Your changes"
+git push
 
-W pliku `app.js`, linia 8:
-
-```javascript
-this.currentChannel = 0; // MIDI channel 1 (0-indexed)
+# GitHub Pages will automatically update in 1-2 minutes
 ```
 
-Zmień `0` na inny kanał (0-15 dla MIDI channels 1-16).
+## 📱 Mobile-Specific Features
 
-### Dodanie własnych kontrolek
+On mobile devices (≤768px width):
+- Header and MIDI log hidden to maximize control space
+- Parameters displayed in multi-column grid
+- Values shown as tappable boxes (no sliders)
+- Dedicated Settings tab for connection and patches
+- Optimized for portrait and landscape orientation
 
-1. W `index.html` dodaj nowy `control-group`:
+## 🎨 Design Philosophy
 
-```html
-<div class="control-group">
-    <label>Nowy Parameter</label>
-    <input type="range" id="newparam" class="slider" min="0" max="127" value="0" data-cc="100">
-    <span class="value-display" id="newparam-value">0</span>
-</div>
-```
+Inspired by Elektron hardware interfaces:
+- **Monochrome** - Black background, white accents
+- **Grid-based** - Precise alignment and spacing
+- **Typography** - Monospace fonts, uppercase text
+- **Minimal** - No unnecessary decorations
+- **Functional** - Every pixel serves a purpose
 
-2. Zmień `data-cc="100"` na odpowiedni numer CC z dokumentacji Hydrasynth.
+## 🤝 Contributing
 
-### Zmiana kolorów
+Contributions are welcome! Feel free to:
+- Report bugs
+- Suggest features
+- Submit pull requests
+- Improve documentation
 
-W pliku `style.css`, sekcja `:root`:
+## 📄 License
 
-```css
-:root {
-    --accent-blue: #00d4ff;      /* Kolor główny */
-    --accent-purple: #7b61ff;    /* Kolor akcentu */
-    --accent-green: #00ff88;     /* Kolor sukcesu */
-    --bg-primary: #0a0e27;       /* Tło główne */
-}
-```
+MIT License - feel free to use, modify, and distribute.
 
-## 🐛 Rozwiązywanie problemów
+## 💝 Support
 
-### "Web MIDI API not supported"
-- Używasz Safari lub Firefox - przełącz się na Chrome/Edge
-
-### "No MIDI devices found"
-- Sprawdź czy Hydrasynth jest podłączony przez USB
-- Sprawdź czy Hydrasynth jest włączony
-- Spróbuj odłączyć i podłączyć ponownie
-- W systemie sprawdź czy urządzenie jest widoczne (System Settings > MIDI)
-
-### Suwaki nie wysyłają MIDI
-- Kliknij "Connect MIDI"
-- Sprawdź MIDI log na dole strony
-- Sprawdź czy status pokazuje "Connected"
-
-### iPad/Android nie widzi Hydrasynth
-- Upewnij się że używasz adaptera USB (Lightning/USB-C na USB-A)
-- Niektóre adaptery wymagają zewnętrznego zasilania
-- Spróbuj USB hub z zasilaniem
-- Otwórz stronę w Chrome (nie w Safari!)
-
-### Wartości nie aktualizują się z Hydrasynth
-- Sprawdź czy Hydrasynth wysyła MIDI (MIDI Settings w Hydrasynth)
-- Upewnij się że kanał MIDI jest zgodny
-- Sprawdź MIDI log - powinny pokazywać się "Received CC" messages
-
-## 📝 Dalszy rozwój
-
-Możliwe rozszerzenia:
-
-- [ ] Preset browser/manager
-- [ ] Wizualizacja waveform
-- [ ] Zapis/odtwarzanie automatyzacji
-- [ ] MIDI learn dla własnego mapowania
-- [ ] Dark/Light theme toggle
-- [ ] Touch-optimized knobs (rotary controls)
-- [ ] WebSockets dla multi-device sync
-- [ ] PWA support (instalacja jako aplikacja)
-
-## 📄 Licencja
-
-MIT License - możesz swobodnie używać, modyfikować i dystrybuować.
+If you find this project useful, consider:
+- ⭐ Starring the repository
+- ☕ [Buying me a coffee](https://www.buymeacoffee.com/yourname)
+- 💝 [Supporting on Ko-fi](https://ko-fi.com/yourname)
+- 🐛 Reporting bugs and suggesting features
 
 ## 🙏 Credits
 
-- ASM (Ashun Sound Machines) za Hydrasynth Desktop
-- Web MIDI API Community
+Created with ❤️ for the Hydrasynth community.
 
-## 📧 Kontakt
-
-Jeśli masz pytania lub sugestie, otwórz issue na GitHub.
+Built with:
+- Web MIDI API
+- Vanilla JavaScript (no frameworks!)
+- Modern CSS Grid & Flexbox
 
 ---
 
-**Enjoy controlling your Hydrasynth! 🎶**
-
+**Note:** This is an unofficial, community-created tool and is not affiliated with or endorsed by Ashun Sound Machines (ASM).
